@@ -27,11 +27,11 @@ const engine = new ex.Engine({
     pixelRatio: 2,
     width: 1000,
     height: 800,
-    displayMode: ex.DisplayMode.FitScreen
+    displayMode: ex.DisplayMode.FitScreen,
+    antialiasing: false
 });
 engine.debug.entity.showName = true;
 engine.backgroundColor = ex.Color.Black;
-engine.setAntialiasing(false);
 
 // Setup game scene
 engine.add('game', new Game());
@@ -47,8 +47,8 @@ engine.on('visible', () => {
     engine.start();
 });
 
-engine.input.keyboard.on('press', (evt: ex.Input.KeyEvent) => {
-    if (evt.key === ex.Input.Keys.D) {
+engine.input.keyboard.on('press', (evt: ex.KeyEvent) => {
+    if (evt.key === ex.Keys.D) {
       engine.toggleDebug();
     }
 });

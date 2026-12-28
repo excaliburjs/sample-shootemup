@@ -26,7 +26,7 @@ export class AnimationManager extends ex.Actor {
 
     onPostUpdate(engine: ex.Engine, elapsed: number) {
         this.animations.forEach(a => a.anim.tick(elapsed, engine.stats.currFrame.id));
-        this.animations = this.animations.filter(a => !a.anim.done);
+        this.animations = this.animations.filter(a => !a.anim.isComplete);
     }
 
     // PostDraw gives the rendering context and the time between frames

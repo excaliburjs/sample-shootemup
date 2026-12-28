@@ -6,6 +6,7 @@ import { stats } from "../stats";
 export class HealthBar extends ex.Actor {
     healthBarWidth = Config.healthBarWidth;
     healthBarHeight = Config.healthBarHeight;
+    private barColor = ex.Color.Green;
     constructor() {
         super({
             name: "healthbar",
@@ -29,8 +30,8 @@ export class HealthBar extends ex.Actor {
     }
 
     draw(ctx: CanvasRenderingContext2D) {
-        ctx.strokeStyle = this.color.toString();
-        ctx.fillStyle = this.color.toString();
+        ctx.strokeStyle = this.barColor.toString();
+        ctx.fillStyle = this.barColor.toString();
         ctx.lineWidth = 3;
         ctx.font = 'normal 30px Open Sans'
         ctx.fillText("HP", 0, 30);

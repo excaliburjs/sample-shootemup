@@ -52,7 +52,7 @@ export class Baddie extends ex.Actor {
 
         // Setup firing timer, repeats forever
         this.fireTimer = new ex.Timer({
-            fcn: () => { this. fire(engine) },
+            action: () => { this. fire(engine) },
             interval: Config.enemyFireInterval,
             repeats: true,
             numberOfRepeats: -1

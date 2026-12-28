@@ -43,8 +43,8 @@ export class Ship extends ex.Actor {
 
         // Keyboard
         engine.input.keyboard.on('hold', (evt) => this.handleKeyEvent(engine, evt));
-        engine.input.keyboard.on('release', (evt: ex.Input.KeyEvent) => { 
-            if(evt.key !== ex.Input.Keys.Space) {
+        engine.input.keyboard.on('release', (evt: ex.KeyEvent) => { 
+            if(evt.key !== ex.Keys.Space) {
                 this.vel = ex.Vector.Zero.clone()
             }
          });
@@ -102,9 +102,9 @@ export class Ship extends ex.Actor {
         engine.add(bullet);
     }
 
-    handlePointerEvent = (engine: ex.Engine, evt: ex.Input.PointerEvent) => {
+    handlePointerEvent = (engine: ex.Engine, evt: ex.PointerEvent) => {
         let dir = evt.worldPos.sub(this.pos);
-        let distance = dir.size;
+        let distance = dir.magnitude;
         if (distance > 50) {
             this.vel = dir.scale(Config.playerSpeed/distance);
         } else {
@@ -112,33 +112,33 @@ export class Ship extends ex.Actor {
         }
     }
 
-    handleKeyEvent = (engine: ex.Engine, evt: ex.Input.KeyEvent) => {
+    handleKeyEvent = (engine: ex.Engine, evt: ex.KeyEvent) => {
         let dir = ex.Vector.Zero.clone();
 
-        if (evt.key === ex.Input.Keys.Space) {
+        if (evt.key === ex.Keys.Space) {
             this.throttleFire ? this.throttleFire(engine) : null;
             if (this.vel.x !== 0 || this.vel.y !== 0) {
                 dir = this.vel.normalize();
             }
         }
         // Some keys do the same thing
-        if (evt.key === ex.Input.Keys.Up ||
-            evt.key === ex.Input.Keys.W) {
+        if (evt.key === ex.Keys.Up ||
+            evt.key === ex.Keys.W) {
             dir.y += -1;
         }
 
-        if (evt.key === ex.Input.Keys.Left ||
-            evt.key === ex.Input.Keys.A) {
+        if (evt.key === ex.Keys.Left ||
+            evt.key === ex.Keys.A) {
             dir.x += -1;
         }
 
-        if (evt.key === ex.Input.Keys.Right ||
-            evt.key === ex.Input.Keys.D) {
+        if (evt.key === ex.Keys.Right ||
+            evt.key === ex.Keys.D) {
             dir.x += 1;
         }
 
-        if (evt.key === ex.Input.Keys.Down ||
-            evt.key ===  ex.Input.Keys.S) {
+        if (evt.key === ex.Keys.Down ||
+            evt.key ===  ex.Keys.S) {
             dir.y += 1;
         }
 
